@@ -1,6 +1,6 @@
 // server.js
 const express = require('express');
-const mongoose = require('mongoose');
+const mongoose = require('mongoose');//ODM(Object data modeling) library for Node to interact with Mongo
 const cors = require('cors');
 const dotenv = require('dotenv');
 
