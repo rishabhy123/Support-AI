@@ -506,4 +506,81 @@ SUPPORTAI - COMPLETE FEATURE DETAILS
 │  • "How to fix login issues" - 95% helpful                │
 │  • "Login error 500 guide" - 92% helpful                  │
 └─────────────────────────────────────────────────────────────┘
+1. MongoDB - THE MAIN DATABASE
 
+┌─────────────────────────────────────────────────────────────────┐
+│                    MONGODB (Main Storage)                       │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  📦 STORES EVERYDAY DATA:                                       │
+│  ────────────────────────────────────────────────────────────  │
+│  • User accounts and profiles                                   │
+│  • All tickets and conversations                                │
+│  • Customer information                                         │
+│  • Knowledge base articles                                      │
+│  • File attachments metadata                                    │
+│                                                                  │
+│  ⚡ USED FOR:                                                   │
+│  ────────────────────────────────────────────────────────────  │
+│  • Agent dashboard (show my tickets)                           │
+│  • Ticket detail view                                           │
+│  • Searching tickets                                            │
+│  • Adding comments                                              │
+│  • Customer lookup                                              │
+│  • Every single user action                                     │
+│                                                                  │
+│  🔄 DATA CHANGES: Constantly (every second)                    │
+│                                                                  │
+│  📈 SIZE: Can grow to millions of records                      │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+EXAMPLE DOCUMENT IN MONGODB:
+{
+  _id: "ticket_123",
+  subject: "Can't login",
+  messages: [
+    { text: "Hello", sender: "customer" },
+    { text: "Hi", sender: "agent" }
+  ],
+  status: "open",
+  customer: { name: "Raj", email: "raj@email.com" }
+}
+
+2. SQL - THE REPORTING DATABASE
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    SQLite (Analytics Storage)                   │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  📊 STORES SUMMARY DATA:                                        │
+│  ────────────────────────────────────────────────────────────  │
+│  • Daily ticket counts                                          │
+│  • Average response times per day                               │
+│  • Agent performance summaries                                  │
+│  • Customer satisfaction scores                                 │
+│  • Category-wise breakdown                                      │
+│                                                                  │
+│  ⚡ USED FOR:                                                   │
+│  ────────────────────────────────────────────────────────────  │
+│  • Manager dashboard charts                                     │
+│  • Weekly report generation                                     │
+│  • Trend analysis (compare this week vs last)                  │
+│  • Export to Excel/PDF                                          │
+│  • Long-term performance tracking                               │
+│                                                                  │
+│  🔄 DATA CHANGES: Daily (nightly summary)                      │
+│                                                                  │
+│  📈 SIZE: Small (just summaries)                               │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+EXAMPLE TABLE IN SQLITE:
+daily_metrics table:
+┌────────────┬──────────────┬─────────────────┐
+│    date    │ total_tickets │ avg_response    │
+├────────────┼──────────────┼─────────────────┤
+│ 2024-03-01 │     145      │     4.2 min     │
+│ 2024-03-02 │     162      │     3.8 min     │
+│ 2024-03-03 │     134      │     4.5 min     │
+└────────────┴──────────────┴─────────────────┘
